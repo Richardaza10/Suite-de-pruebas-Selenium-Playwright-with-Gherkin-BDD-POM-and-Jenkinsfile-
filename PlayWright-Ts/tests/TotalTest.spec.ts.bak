@@ -1,0 +1,161 @@
+import { test, expect } from '@playwright/test';
+import { SignUpPage } from '../Pages/SignUpPage';
+import { LoginPage } from '../pages/LoginPage';
+import { HomePage } from '../pages/HomePage';
+import { ProductPage } from '../pages/ProductPage';
+import { CartPage } from '../pages/CartPage';
+import { OrderPage } from '../pages/OrderPage';
+
+
+//1. Registrarse y validar mensaje
+test('Sign up exitoso', async ({ page }) => {
+  const signUpPage = new SignUpPage(page);
+  const username = `ricardo_${Date.now()}`;
+  await page.goto('https://www.demoblaze.com/index.html');
+
+  await signUpPage.open();
+  const message = await signUpPage.register(username, 'Password123');
+  expect(message).toBe('Sign up successful.');
+  })
+  //2.Iniciar sesión y validar el login exitoso
+  test('Login exitoso', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  const username = 'Ricardo Daza Hernandez'; 
+  const password = 'Password123';
+  await page.goto('https://www.demoblaze.com/index.html');
+
+  await loginPage.open();
+  const welcomeText = await loginPage.login(username, password);
+  expect(welcomeText).toBe(`Welcome ${username}`);
+  
+  })
+  //3. Agregue al carrito los dos productos un Celular y equipo portátil
+  test('Agregar un celular y un portátil al carrito', async ({ page }) => {
+  // 1. Creamos los objetos de cada página
+  const homePage = new HomePage(page);
+  const productPage = new ProductPage(page);
+
+  // 2. Ir a la página principal de DemoBlaze
+  await page.goto('https://www.demoblaze.com/');
+
+  //  Agrega el primer articulo celular
+  await homePage.selectCategory('Phones');
+  await homePage.selectProduct('Samsung galaxy s6');
+
+  const msgPhone = await productPage.addToCart();
+  expect(msgPhone).toContain('Product added');
+
+  // 
+  await homePage.goHome();
+
+  // Agrega el segundo articulo laptop
+  await homePage.selectCategory('Laptops');
+  await homePage.selectProduct('Sony vaio i5');
+
+  const msgLaptop = await productPage.addToCart();
+  expect(msgLaptop).toContain('Product added');
+  })
+  //4. Ingresar al carrito de compras y verificar la suma de los productos.
+
+  test('Flujo 4: Verificar productos y suma total en el carrito', async ({ page }) => {
+  const homePage = new HomePage(page);
+  const productPage = new ProductPage(page);
+  const cartPage = new CartPage(page);
+
+  await page.goto('https://www.demoblaze.com/');
+
+  // Precondición: agregar los 2 productos (reutilizando tus Page Objects)
+  await homePage.selectCategory('Phones');
+  await homePage.selectProduct('Samsung galaxy s6');
+  await productPage.addToCart();
+
+  await homePage.goHome();
+  await homePage.selectCategory('Laptops');
+  await homePage.selectProduct('Sony vaio i5');
+  await productPage.addToCart();
+
+  // Acción y validación del flujo 4
+  await cartPage.openCart();
+  const productsInCart = await cartPage.getProductNames();
+
+  expect(productsInCart).toContain('Samsung galaxy s6');
+  expect(productsInCart).toContain('Sony vaio i5');
+
+  const total = await cartPage.getTotalAmount();
+  expect(total).toBeGreaterThan(0);
+  });
+  //5. Realizar el pedido.
+test('Flujo 5: Abrir modal de pedido', async ({ page }) => {
+    const homePage = new HomePage(page);
+    const productPage = new ProductPage(page);
+    const cartPage = new CartPage(page);
+  
+    await page.goto('https://www.demoblaze.com/');
+  
+    // Precondición: agregar los 2 productos (reutilizando tus Page Objects)
+    await homePage.selectCategory('Phones');
+    await homePage.selectProduct('Samsung galaxy s6');
+    await productPage.addToCart();
+  
+    await homePage.goHome();
+    await homePage.selectCategory('Laptops');
+    await homePage.selectProduct('Sony vaio i5');
+    await productPage.addToCart();
+  
+    // Acción y validación del flujo 5 y 6: abrir el modal de pedido
+    await cartPage.openCart();
+    await cartPage.placeOrder();
+  
+    // Validar que el modal de pedido esté visible
+    await expect(page.locator('#orderModal')).toBeVisible();
+  });
+  // 6. Diligenciar el formulario de compra.
+
+test('Flujo 7: Diligenciar formulario de pedido y confirmar', async ({ page }) => {
+    const homePage = new HomePage(page);
+    const productPage = new ProductPage(page);
+    const cartPage = new CartPage(page);
+    const orderPage = new OrderPage(page);
+    
+    await page.goto('https://www.demoblaze.com/');
+    
+    // Precondición: agregar los 2 productos (reutilizando tus Page Objects)
+    await homePage.selectCategory('Phones');
+    await homePage.selectProduct('Samsung galaxy s6');
+    await productPage.addToCart();
+    
+    await homePage.goHome();
+    await homePage.selectCategory('Laptops');
+    await homePage.selectProduct('Sony vaio i5');
+    await productPage.addToCart();
+    
+    // Acción y validación del flujo 6 y 7: diligenciar formulario de pedido y confirmar
+    await cartPage.openCart();
+    await cartPage.placeOrder();
+    
+    // Diligenciar el formulario de pedido
+    await orderPage.fillOrderForm(
+        'Ricardo Daza Hernandez',
+        'Colombia',
+        'Bogotá',
+        '1234 5678 9012 3456',
+        '12',
+        '2026'
+      );
+      // 7. Finalizar la compra y validar que aparecerá el mensaje de confirmación.
+      await orderPage.clickPurchaseButton();
+      await expect(orderPage.confirmationTitle).toBeVisible();
+      await orderPage.closeConfirmation();
+    });
+
+test('Escenario 2 Flujo Negativo: Login con credenciales incorrectas', async ({ page }) => {
+      const loginPage = new LoginPage(page);
+      const username = 'usuario_incorrecto';
+      const password = 'contraseña_incorrecta';
+      await page.goto('https://www.demoblaze.com/index.html');
+    
+      await loginPage.open();
+      const alertMessage = await loginPage.loginExpectingAlert(username, password);
+      expect(alertMessage).toBe('User does not exist.');
+    });
+

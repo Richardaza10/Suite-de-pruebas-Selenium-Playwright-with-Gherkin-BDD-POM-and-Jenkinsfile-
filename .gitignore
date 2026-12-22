@@ -1,0 +1,29 @@
+# Entornos virtuales y Python
+Selenium-python/.venv/
+Selenium-python/venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node.js / Playwright
+PlayWright-Ts/node_modules/
+PlayWright-Ts/test-results/
+PlayWright-Ts/playwright-report/
+PlayWright-Ts/blob-report/
+PlayWright-Ts/playwright/.cache/
+
+# Reportes generados por Behave / Playwright / JUnit
+**/reports/
+*.xml
+
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Variables de entorno / secretos
+.env
+.env.*
+!.env.example
+

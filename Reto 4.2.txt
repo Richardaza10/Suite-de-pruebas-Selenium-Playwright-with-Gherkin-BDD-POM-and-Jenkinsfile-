@@ -1,0 +1,93 @@
+Reto 4. Automatización –Pagina Web
+Contexto
+
+Diseñar e implementar una estrategia de automatización E2E sobre la página:
+
+https://www.demoblaze.com/index.html
+
+Objetivo del reto
+
+El ejercicio evalúa la capacidad del estudiante/equipo para:
+
+- Diseñar escenarios BDD (Gherkin)
+
+- Implementar automatización con dos herramientas distintas Modelo POM
+
+- Integrar la ejecución en Jenkins con stages
+
+- Generar evidencias automáticas
+
+HERRAMIENTAS PERMITIDAS
+
+- Selenium
+
+- Playwright
+
+- Cypress
+
+ALCANCE FUNCIONAL (DEMOBLAZE)
+
+Pueden construir los scripts de automatización en cualquiera de las siguientes funcionalidades, preferiblemente diferentes
+
+- Navegación por categorías
+
+- Visualización de productos
+
+- Registro de usuario
+
+- Login
+
+- Agregar productos al carrito
+
+- Eliminación de productos del carrito
+
+- Proceso de compra
+
+- Validaciones de mensajes y modales
+
+ESCENARIOS BDD (GHERKIN)
+
+- 4 escenarios BDD en total
+
+- Formato Given / When / Then
+
+- 4 automatizados (2 por herramienta)
+
+IMPLEMENTACIÓN DE AUTOMATIZACIÓN
+
+Se debe implementar la automatización con las dos herramientas seleccionadas por cada uno donde se haga lo siguiente:
+
+- Herramienta 1: Se implementaron 2 casos de prueba automatizados (BDD), cubriendo funcionalidades críticas.
+
+- Herramienta 2: Se implementaron 2 casos de prueba automatizados (BDD), orientados a validar flujos principales.
+
+EVIDENCIAS
+
+Implementar por cada herramienta las evidencias
+
+- Reportes automáticos
+
+- Screenshots en fallos
+
+INTEGRACIÓN CON JENKINS
+
+Crear un pipeline para integración continua donde cada stage ejecute los casos de cada herramienta de forma automática
+
+- Jenkinsfile versionado
+
+- 2 stages obligatorios
+
+Tareas:
+Creación Escenarios BDD
+
+
+Automatización Herramienta 
+
+
+Automatización Herramienta 
+
+
+Implementar Evidencias 
+
+
+Jenkins

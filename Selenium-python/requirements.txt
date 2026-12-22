@@ -1,0 +1,5 @@
+selenium>=4.20.0
+behave>=1.2.6
+webdriver-manager>=4.0.1
+parse==1.20.1
+parse-type==0.6.2
